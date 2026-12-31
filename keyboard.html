@@ -3,15 +3,15 @@ Copyright (c) 2026 Samuel Vargas
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
-<button type="button" id="french-toggle" onmousedown="event.preventDefault()" onclick="alternarTeclado()">
+<button type="button" id="language-toggle" onmousedown="event.preventDefault()" onclick="alternarTeclado()">
     Ocultar teclado ▲
 </button>
 
-<div id="french-keyboard">
+<div id="language-keyboard" style="--columnas: {{COLUMNAS}}; --shift-inicio: {{SHIFT_INICIO}}; --shift-fin: {{SHIFT_FIN}}">
 
     <!-- BOTONES -->
 
-    <button type="button" id="french-shift" aria-pressed="false" onmousedown="event.preventDefault()"
+    <button type="button" id="language-shift" aria-pressed="false" onmousedown="event.preventDefault()"
         onclick="alternarMayusculas()">
         ⇧
     </button>

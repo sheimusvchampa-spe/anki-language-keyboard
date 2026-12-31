@@ -1,22 +1,67 @@
 {
-    "teclado_oculto": false, 
-    "atajos": {
-        "Digit1": "é",
-        "Digit2": "è",
-        "Digit3": "ê",
-        "Digit4": "ë",
-        "Digit5": "à",
-        "Digit6": "â",
-        "Digit7": "î",
-        "Digit8": "ï",
-        "Digit9": "ô",
-        "Digit0": "ù",
-        "KeyC": "ç",
-        "KeyO": "œ",
-        "KeyU": "û",
-        "KeyW": "ü",
-        "KeyY": "ÿ",
-        "KeyQ": "æ",
-        "KeyL": "l’"
-    }
+    "idiomas": {
+        "fr": {
+            "mazos": [],
+            "caracteres": [
+                "à",
+                "â",
+                "æ",
+                "ç",
+                "é",
+                "è",
+                "ê",
+                "ë",
+                "î",
+                "ï",
+                "ô",
+                "œ",
+                "ù",
+                "û",
+                "ü",
+                "ÿ",
+                "l’",
+                "’"
+            ],
+            "columnas": 8,
+            "atajos": {
+                "Digit1": "é",
+                "Digit2": "è",
+                "Digit3": "ê",
+                "Digit4": "ë",
+                "Digit5": "à",
+                "Digit6": "â",
+                "Digit7": "î",
+                "Digit8": "ï",
+                "Digit9": "ô",
+                "Digit0": "ù",
+                "KeyC": "ç",
+                "KeyO": "œ",
+                "KeyU": "û",
+                "KeyW": "ü",
+                "KeyY": "ÿ",
+                "KeyQ": "æ",
+                "KeyL": "l’",
+                "KeyX": "’"
+            },
+            "teclado_oculto": false
+        },
+        "de": {
+            "mazos": [],
+            "caracteres": [
+                "ä",
+                "ö",
+                "ü",
+                "ß"
+            ],
+            "columnas": 4,
+            "atajos": {
+                "KeyO": "ö",
+                "KeyU": "ü",
+                "KeyS": "ß",
+                "KeyQ": "ä"
+            },
+            "teclado_oculto": false
+        }
+    },
+    "idioma_predeterminado": "fr"
 }

@@ -1,136 +1,94 @@
-# 🇫🇷 Anki French Keyboard
+# Anki Language Keyboard
 
-![Version](https://img.shields.io/badge/version-1.1.0-blue)
-![License](https://img.shields.io/badge/license-AGPL--3.0-green)
-![Platform](https://img.shields.io/badge/platform-Anki%20Desktop-orange)
+Version 2.0.0 | AGPL-3.0-or-later
 
-**Version 1.1.0**
-
-A lightweight Anki add-on that makes typing French 
-special characters easier during flashcard reviews.
+Formerly Anki French Keyboard.
 
 ## Features
 
-- Virtual keyboard with 16 French special characters and the l’ contraction.
-- Uppercase and lowercase support.
-- 34 keyboard shortcut combinations.
+- French and German language profiles.
+- 18 French buttons and 4 German buttons.
 - Customizable keyboard shortcuts.
-- Collapsible virtual keyboard.
-- Persistent keyboard visibility preferences.
-- Character insertion at the cursor position.
-- Support for replacing selected text.
-- Compact interface.
-- Automatic configuration migration from v1.0.0.
-- Preservation of existing custom keyboard shortcuts.
+- Deck-specific activation, including subdecks.
+- Independent visibility preferences.
+- Uppercase and lowercase support.
+- Character insertion and selected text replacement.
+- Automatic migration of legacy French settings.
+- No external dependencies.
 
 ## Installation
 
-### AnkiWeb
+AnkiWeb download code: 849397378
 
-**AnkiWeb download code: `849397378`**
+https://ankiweb.net/shared/info/849397378
 
-[Download from AnkiWeb](https://ankiweb.net/shared/info/849397378)
+Alternatively, install the .ankiaddon package
+through Tools > Add-ons > Install from file.
 
-1. Open Anki Desktop.
-2. Go to Tools > Add-ons > Get Add-ons.
-3. Enter the code `849397378`.
-4. Restart Anki.
+Restart Anki after installation.
 
-### Manual installation
+## Keyboard shortcuts
 
-1. Download the `.ankiaddon` package.
-2. Open Anki Desktop.
-3. Go to Tools > Add-ons.
-4. Select Install from file.
-5. Select the downloaded package.
-6. Restart Anki.
+Alt inserts lowercase characters.
+Alt + Shift inserts uppercase characters.
 
-## Keyboard Shortcuts
+### French
 
-| Shortcut | Lowercase | Uppercase (+ Shift) |
-|----------|-----------|---------------------|
-| Alt + 1  | é | É |
-| Alt + 2  | è | È |
-| Alt + 3  | ê | Ê |
-| Alt + 4  | ë | Ë |
-| Alt + 5  | à | À |
-| Alt + 6  | â | Â |
-| Alt + 7  | î | Î |
-| Alt + 8  | ï | Ï |
-| Alt + 9  | ô | Ô |
-| Alt + 0  | ù | Ù |
-| Alt + C  | ç | Ç |
-| Alt + O  | œ | Œ |
-| Alt + U  | û | Û |
-| Alt + W  | ü | Ü |
-| Alt + Y  | ÿ | Ÿ |
-| Alt + Q  | æ | Æ |
+| Shortcut | Lowercase | Uppercase |
+|---|---|---|
+| Alt + 1 | é | É |
+| Alt + 2 | è | È |
+| Alt + 3 | ê | Ê |
+| Alt + 4 | ë | Ë |
+| Alt + 5 | à | À |
+| Alt + 6 | â | Â |
+| Alt + 7 | î | Î |
+| Alt + 8 | ï | Ï |
+| Alt + 9 | ô | Ô |
+| Alt + 0 | ù | Ù |
+| Alt + C | ç | Ç |
+| Alt + O | œ | Œ |
+| Alt + U | û | Û |
+| Alt + W | ü | Ü |
+| Alt + Y | ÿ | Ÿ |
+| Alt + Q | æ | Æ |
 | Alt + L | l’ | L’ |
+| Alt + X | ’ | ’ |
+
+### German
+
+| Shortcut | Lowercase | Uppercase |
+|---|---|---|
+| Alt + O | ö | Ö |
+| Alt + U | ü | Ü |
+| Alt + S | ß | ẞ |
+| Alt + Q | ä | Ä |
 
 ## Configuration
 
-Keyboard shortcuts can be customized through:
+Open Tools > Add-ons > Anki Language Keyboard > Config.
 
-Tools > Add-ons > Anki French Keyboard > Config
+French is the default language for unassigned decks.
+Assign deck names to the German profile to enable German.
+
+See [config.md](config.md) for further instructions.
 
 ## Compatibility
 
-- Windows: Tested on Anki 26.09.5 (Qt6).
-- Minimum supported Anki version: 26.09.5.
-- macOS: Not tested.
-- Linux: Not tested.
-- AnkiDroid: Not supported.
-- AnkiMobile: Not supported.
-- AnkiWeb reviews: Not supported.
-
-Designed for Anki Desktop cards with a native
-typed-answer field.
-
-## Dependencies
-
-- No external dependencies.
-- No AnkiConnect required.
-- No artificial intelligence.
-- No internet connection required during use.
-
-## Technologies
-
-- Python
-- JavaScript
-- HTML
-- CSS
-- JSON
+- Anki Desktop with native typed-answer fields.
+- Windows: locally tested.
+- macOS and Linux: not tested.
+- Mobile and web reviews: not supported.
+- Third-party template compatibility may vary.
 
 ## Privacy
 
 All processing takes place locally.
-The add-on does not transmit study data
-to external services.
-
-## Known Limitations
-
-- Compatibility with third-party card templates
-  and add-ons may vary.
-- Invalid configuration values may cause errors.
-- Compatibility across Anki versions has not
-  been extensively tested.
-
-## Roadmap
-
-- Defensive programming improvements.
-- Configuration validation.
-- Extended compatibility testing.
-- Additional usability improvements.
+No study data is transmitted externally.
 
 ## License
 
-This project is licensed under the GNU Affero General
-Public License v3.0 or later (AGPL-3.0-or-later).
-
-See the [LICENSE](LICENSE) file for details.
-
-## Author
-
-Developed by Samuel Vargas.
+GNU Affero General Public License v3.0 or later.
+See [LICENSE](LICENSE).
 
 Copyright (c) 2026 Samuel Vargas.

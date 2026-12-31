@@ -1,59 +1,37 @@
-# Anki French Keyboard — Configuration
+# Configuration
 
-## Keyboard visibility
+## Global settings
 
-- `teclado_oculto`: Controls the visibility of the virtual keyboard.
-- `true`: Hidden.
-- `false`: Visible.
+- idioma_predeterminado: fr, de or null.
+- idiomas: language profiles.
 
-This preference is automatically saved when the
-keyboard is shown or hidden.
+## Profile settings
 
-## Keyboard shortcuts
+- mazos: deck names, including subdecks.
+- caracteres: virtual keyboard buttons.
+- columnas: keyboard columns.
+- atajos: keyboard shortcut mappings.
+- teclado_oculto: saved visibility preference.
 
-The `atajos` object defines the keyboard shortcuts.
+The most specific deck assignment takes priority.
 
-Press Alt + Key to insert a lowercase character.
-Press Alt + Shift + Key to insert an uppercase character.
+For German, assign your deck names to mazos
+inside the de profile.
 
-### Key identifiers
+Set idioma_predeterminado to null to disable
+the keyboard in unassigned decks.
 
-- `KeyA` to `KeyZ`: Letter keys.
-- `Digit0` to `Digit9`: Number keys.
+## Shortcuts
 
-### Example
+Use KeyA through KeyZ for letters.
+Use Digit0 through Digit9 for numbers.
 
-To assign the cedilla to Alt + B instead of Alt + C,
-replace:
+Alt inserts lowercase characters.
+Alt + Shift inserts uppercase characters.
 
-```json
-"KeyC": "ç"
-```
+Avoid conflicts with system and Anki shortcuts.
 
-with:
+## Migration
 
-```json
-"KeyB": "ç"
-```
-
-## Important
-
-- Keep all keys and characters inside double quotes.
-- Separate entries with commas.
-- Do not add a comma after the last entry.
-- Avoid conflicts with existing Anki shortcuts.
-- Use a single supported French character per shortcut.
-
-## Restore defaults
-
-Use the Restore Defaults button in the configuration
-window to recover the original settings.
-
-## Version 1.1.0
-
-- Alt + L: l’
-- Alt + Shift + L: L’
-
-Existing configurations are automatically migrated.
-Custom keyboard shortcuts are preserved.
-If Alt + L is already assigned, the existing assignment is retained.
+Legacy French shortcuts and visibility preferences
+are migrated automatically.

@@ -3,14 +3,14 @@ Copyright (c) 2026 Samuel Vargas
 SPDX-License-Identifier: AGPL-3.0-or-later
 */
 
-#french-keyboard:not([hidden]) {
+#language-keyboard:not([hidden]) {
     display: grid;
-    grid-template-columns: repeat(8, 36px);
+    grid-template-columns: repeat(var(--columnas), 36px);
     justify-content: center;
     gap: 6px;
     margin: 12px auto;
 }
-.french-char {
+.language-char {
     box-sizing: border-box;
     width: 36px;
     min-width: 36px;
@@ -24,17 +24,17 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     color: inherit;
     cursor: pointer;
 }
-.french-char:hover {
+.language-char:hover {
     background-color: rgba(128, 128, 128, 0.2);
 }
-#french-shift {
-    grid-column: 4 / 6;
+#language-shift {
+    grid-column: var(--shift-inicio) / var(--shift-fin);
     margin: 0;
     padding: 4px;
     cursor: pointer;
 }
 
-#french-shift[aria-pressed="true"] {
+#language-shift[aria-pressed="true"] {
     background-color: #2563eb;
     color: white;
 }

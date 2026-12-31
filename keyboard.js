@@ -2,14 +2,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 function alternarMayusculas() {
-    const botones = document.querySelectorAll(".french-char");
-    const shift = document.getElementById("french-shift");
+    const botones = document.querySelectorAll(".language-char");
+    const shift = document.getElementById("language-shift");
 
     const mayusculas = shift.getAttribute("aria-pressed") === "false";
 
     botones.forEach(boton => {
         if (mayusculas) {
-            boton.textContent = boton.textContent.trim().toUpperCase();
+            boton.textContent = convertirMayuscula(boton.textContent.trim());
         } else {
             boton.textContent = boton.textContent.trim().toLowerCase();
         }
@@ -18,8 +18,8 @@ function alternarMayusculas() {
     shift.setAttribute("aria-pressed", String(mayusculas));
 }
 function establecerVisibilidad(oculto) {
-    const teclado = document.getElementById("french-keyboard");
-    const boton = document.getElementById("french-toggle");
+    const teclado = document.getElementById("language-keyboard");
+    const boton = document.getElementById("language-toggle");
 
     teclado.hidden = oculto;
 
@@ -30,12 +30,12 @@ function establecerVisibilidad(oculto) {
     }
 }
 function alternarTeclado() {
-    const teclado = document.getElementById("french-keyboard");
+    const teclado = document.getElementById("language-keyboard");
     const oculto = !teclado.hidden;
 
     establecerVisibilidad(oculto);
 
-    pycmd("french-keyboard:" + oculto);
+    pycmd("language-keyboard:" + idiomaActivo + ":" + oculto);
 }
 
 function insertarCaracter(caracter) {
@@ -67,7 +67,7 @@ function configurarAtajos(atajos) {
                     event.stopPropagation();
 
                     if (event.shiftKey) {
-                        insertarCaracter(caracter.toUpperCase());
+                        insertarCaracter(convertirMayuscula(caracter));
                     } else {
                         insertarCaracter(caracter);
                     }
@@ -75,4 +75,16 @@ function configurarAtajos(atajos) {
             }
         });
     }
+}
+
+var idiomaActivo;
+
+function convertirMayuscula(caracter) {
+    return caracter === "\u00df" ? "\u1e9e" : caracter.toUpperCase();
+}
+
+function iniciarTeclado(config) {
+    idiomaActivo = config.idioma;
+    configurarAtajos(config.atajos);
+    establecerVisibilidad(config.oculto);
 }
