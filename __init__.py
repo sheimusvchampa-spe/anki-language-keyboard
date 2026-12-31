@@ -3,72 +3,100 @@
 
 from aqt import gui_hooks, mw
 from pathlib import Path
+from html import escape
 import json
 
 ruta = Path(__file__).parent
 javascript = (ruta / "keyboard.js").read_text(encoding="utf-8")
 plantilla = (ruta / "keyboard.html").read_text(encoding="utf-8")
 estilos = (ruta / "keyboard.css").read_text(encoding="utf-8")
+
+
 def obtener_configuracion():
-    configuracion = mw.addonManager.getConfig(__name__)
+    config = mw.addonManager.getConfig(__name__)
+    if "atajos" in config:
+        perfil = config["idiomas"]["fr"]
+        perfil["atajos"].update(config.pop("atajos"))
+        perfil["atajos"].setdefault("KeyX", "\u2019")
+        perfil["atajos"].setdefault("KeyL", "l\u2019")
+        perfil["teclado_oculto"] = config.pop("teclado_oculto", False)
+        config.pop("migracion_1_1_0", None)
+        mw.addonManager.writeConfig(__name__, config)
+    return config
 
-    if not configuracion.get("migracion_1_1_0", False):
-        atajos = configuracion["atajos"]
 
-        if "l’" not in atajos.values():
-            atajos.setdefault("KeyL", "l’")
+def seleccionar_idioma(nombre, idiomas):
+    coincidencias = [
+        (len(mazo), idioma, perfil)
+        for idioma, perfil in idiomas.items()
+        for mazo in perfil["mazos"]
+        if nombre == mazo or nombre.startswith(mazo + "::")
+    ]
+    if not coincidencias:
+        return None
+    return max(coincidencias, key=lambda item: item[0])[1:]
 
-        configuracion["migracion_1_1_0"] = True
 
-        mw.addonManager.writeConfig(__name__, configuracion)
-
-    return configuracion
 def mostrar_teclado(html, card, context):
+    if context != "reviewQuestion":
+        return html
 
-    if context == "reviewQuestion":
+    config = obtener_configuracion()
+    nombre = mw.col.decks.name(card.odid or card.did)
+    seleccionado = seleccionar_idioma(nombre, config["idiomas"])
 
-        caracteres = list("àâæçéèêëîïôœùûüÿ") + ["l’"]
-        botones = ""
+    if seleccionado is None:
+        idioma = config.get("idioma_predeterminado")
+        if idioma not in config["idiomas"]:
+            return html
+        seleccionado = idioma, config["idiomas"][idioma]
 
-        for caracter in caracteres:
+    idioma, perfil = seleccionado
+    columnas = max(2, min(16, int(perfil["columnas"])))
 
-            botones += f"""
-            <button type="button"
-                    onmousedown="event.preventDefault()"
-                    class="french-char"
-                    onclick="insertarCaracter(this.textContent.trim())">
-                {caracter}
-            </button>
-            """
-        html += f"<style>{estilos}</style>"
-        html += plantilla.replace("<!-- BOTONES -->", botones)
+    botones = "".join(
+        '<button type="button" class="language-char" '
+        'onmousedown="event.preventDefault()" '
+        'onclick="insertarCaracter(this.textContent.trim())">'
+        + escape(caracter) + '</button>'
+        for caracter in perfil["caracteres"]
+    )
 
-        configuracion = obtener_configuracion()
-        atajos = json.dumps(configuracion["atajos"]).replace("<", "\\u003c")
-        oculto = json.dumps(configuracion.get("teclado_oculto", False))
-        html += f"<script>{javascript}\nconfigurarAtajos({atajos});\nestablecerVisibilidad({oculto});</script>"
+    contenido = plantilla.replace("<!-- BOTONES -->", botones)
+    contenido = contenido.replace("{{COLUMNAS}}", str(columnas))
+    contenido = contenido.replace("{{SHIFT_INICIO}}", str(columnas // 2))
+    contenido = contenido.replace("{{SHIFT_FIN}}", str(columnas // 2 + 2))
 
-    return html
+    datos = json.dumps({
+        "idioma": idioma,
+        "atajos": perfil["atajos"],
+        "oculto": perfil["teclado_oculto"]
+    }).replace("<", "\\u003c")
 
-
-gui_hooks.card_will_show.append(mostrar_teclado)
+    return (
+        html + f"<style>{estilos}</style>" + contenido
+        + f"<script>{javascript}\niniciarTeclado({datos});</script>"
+    )
 
 
 def guardar_visibilidad(handled, message, context):
-
     if handled[0] or context is not mw.reviewer:
         return handled
 
-    if message in ("french-keyboard:true", "french-keyboard:false"):
+    partes = message.split(":")
+    if len(partes) != 3 or partes[0] != "language-keyboard":
+        return handled
 
-        configuracion = mw.addonManager.getConfig(__name__)
-        configuracion["teclado_oculto"] = message == "french-keyboard:true"
+    _, idioma, oculto = partes
+    config = obtener_configuracion()
 
-        mw.addonManager.writeConfig(__name__, configuracion)
+    if idioma not in config["idiomas"] or oculto not in ("true", "false"):
+        return handled
 
-        return (True, None)
+    config["idiomas"][idioma]["teclado_oculto"] = oculto == "true"
+    mw.addonManager.writeConfig(__name__, config)
+    return (True, None)
 
-    return handled
 
-
+gui_hooks.card_will_show.append(mostrar_teclado)
 gui_hooks.webview_did_receive_js_message.append(guardar_visibilidad)
